@@ -1,0 +1,255 @@
+
+@font-face {
+  font-family: "Norse";
+  src: url("fonts/Norsebold.otf");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 35%;
+  min-height: 100vh;
+  background-image: url("images/forest.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.logo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 180px;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.logo-banner img {
+  width: 70px;
+  height: auto;
+}
+
+.logo-text {
+  font-family: "Norse", sans-serif;
+  font-size: 70px;
+  color: white;
+}
+
+.photo-credit {
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.photo-credit a {
+  color: white;
+}
+
+.content {
+  flex: 1;
+  background-color: #f9fafb;
+  padding: 40px;
+}
+
+.intro {
+  max-width: 600px;
+  margin-bottom: 35px;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+form {
+  background-color: white;
+  padding: 30px 40px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.form-row {
+  display: flex;
+  gap: 50px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-field label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.form-field input {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #596D48;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 35px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #435336;
+}
+
+.form-field label[for="first-name"]::after,
+.form-field label[for="last-name"]::after,
+.form-field label[for="email"]::after,
+.form-field label[for="password"]::after,
+.form-field label[for="confirm-password"]::after {
+  content: " *";
+  color: red;
+}
+
+.form-field input:focus {
+  border: 1px solid #596D48;
+  outline: none;
+  box-shadow: 0 0 4px rgba(89, 109, 72, 0.4);
+}
+
+
+.form-field input:user-invalid {
+  border: 1px solid #dc2626;
+}
+
+.form-field input:user-invalid:focus {
+  box-shadow: 0 0 4px rgba(220, 38, 38, 0.4);
+}
+
+/* Responsive layout for tablets and smaller screens */
+@media (max-width: 800px) {
+  .page-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: 250px;
+  }
+
+  .logo-banner {
+    margin-top: 50px;
+  }
+
+  .content {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+  }
+
+  form {
+    padding: 24px;
+  }
+}
+
+/* Prevent content from overflowing */
+.content,
+form,
+.form-row,
+.form-field {
+  min-width: 0;
+}
+
+.intro,
+.form-field label {
+  overflow-wrap: anywhere;
+}
+
+.form-field input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Improve the layout on phones */
+@media (max-width: 520px) {
+  .content {
+    padding: 16px;
+  }
+
+  form {
+    padding: 20px 16px;
+  }
+
+  .intro {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .form-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.form-field {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+  .form-field input {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  button {
+    max-width: 100%;
+    padding: 12px 24px;
+  }
+
+  .logo-text {
+    font-size: 60px;
+  }
+
+  .logo-banner img {
+    width: 60px;
+  }
+}
+.password-hint {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+@media (max-width: 380px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
